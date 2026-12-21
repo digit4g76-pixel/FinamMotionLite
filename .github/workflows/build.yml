@@ -28,6 +28,13 @@ jobs:
         with:
           gradle-version: 8.9
 
+      - name: Unzip project if the repo only has a zip
+        run: |
+          if [ -z "$(find . -name settings.gradle.kts | head -n1)" ]; then
+            Z=$(find . -maxdepth 2 -iname '*.zip' | head -n1)
+            if [ -n "$Z" ]; then echo "Unzipping $Z"; mkdir -p _unzipped; unzip -q "$Z" -d _unzipped; fi
+          fi
+
       - name: Locate project folder
         id: loc
         run: |
